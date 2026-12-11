@@ -1,0 +1,1552 @@
+/* ==========================================================================
+   Retrospectiva Conectados
+   Cada capítulo define suas cores em [data-capitulo]. Tudo o mais herda.
+   ========================================================================== */
+
+.palco {
+  --ink: #14102b;
+  --cream: #fff6e9;
+  --lime: #d7ff3a;
+  --coral: #ff5a36;
+  --violet: #4a22c9;
+  --pink: #ff7ac2;
+  --teal: #0b3d3a;
+  --sun: #ffb547;
+
+  --bg: var(--ink);
+  --fg: var(--cream);
+  --accent: var(--lime);
+  --grafico: var(--pink);
+  --btn-bg: var(--lime);
+  --btn-fg: var(--ink);
+  --foco: var(--lime);
+
+  --display: var(--font-display), "Arial Black", system-ui, sans-serif;
+  --entrada: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 450ms ease, color 450ms ease;
+  overflow: hidden;
+}
+
+.palco[data-capitulo="encontros"] {
+  --bg: var(--coral);
+  --fg: var(--ink);
+  --accent: var(--cream);
+  --grafico: var(--sun);
+  --btn-bg: var(--ink);
+  --btn-fg: var(--cream);
+  --foco: var(--ink);
+}
+
+.palco[data-capitulo="viagens"] {
+  --bg: var(--teal);
+  --fg: var(--cream);
+  --accent: var(--sun);
+  --grafico: var(--sun);
+  --btn-bg: var(--sun);
+  --btn-fg: var(--ink);
+  --foco: var(--sun);
+}
+
+.palco[data-capitulo="louvor"] {
+  --bg: var(--violet);
+  --fg: var(--cream);
+  --accent: var(--lime);
+  --grafico: var(--pink);
+  --btn-bg: var(--lime);
+  --btn-fg: var(--ink);
+  --foco: var(--lime);
+}
+
+.palco[data-capitulo="encerramento"] {
+  --bg: var(--cream);
+  --fg: var(--ink);
+  --accent: var(--coral);
+  --grafico: var(--coral);
+  --btn-bg: var(--ink);
+  --btn-fg: var(--cream);
+  --foco: var(--violet);
+}
+
+.palco :focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.moldura {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  transition: background-color 450ms ease;
+}
+
+/* Desktop: a experiência fica centralizada, no formato de story. */
+@media (min-width: 768px) and (min-height: 560px) {
+  .palco {
+    background: color-mix(in oklab, var(--bg) 28%, #07060f);
+  }
+  .palco::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--bg) 55%, transparent), transparent);
+    pointer-events: none;
+  }
+  .moldura {
+    width: min(460px, 100%);
+    height: min(100dvh - 48px, 900px);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--fg) 12%, transparent),
+      0 30px 80px rgb(0 0 0 / 0.45);
+  }
+}
+
+/* --------------------------------------------------------------- Topo */
+
+.topo {
+  flex: none;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px
+    max(16px, env(safe-area-inset-left));
+}
+
+.progresso {
+  display: flex;
+  gap: 4px;
+}
+
+.segmento {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--fg) 22%, transparent);
+  overflow: hidden;
+}
+
+.segmento[data-novo-capitulo] {
+  margin-left: 6px;
+}
+
+.segmento::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.segmento[data-estado="visto"]::after {
+  transform: scaleX(1);
+}
+
+.segmento[data-estado="atual"]::after {
+  transform: scaleX(1);
+  animation: preenche 500ms var(--entrada);
+}
+
+@keyframes preenche {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.topoLinha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  min-height: 24px;
+  font-size: 0.8125rem;
+}
+
+.marca {
+  white-space: nowrap;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.marcaAno {
+  opacity: 0.7;
+  font-weight: 600;
+}
+
+.capituloAtual {
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+@media (max-width: 420px) {
+  .capituloAtual {
+    display: none;
+  }
+}
+
+.capituloAtual::before {
+  content: "·";
+  margin-right: 10px;
+}
+
+.seloDemo {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------- Área da tela */
+
+.rolagem {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* cqi/cqh: o conteúdo escala pela largura E pela altura disponíveis. */
+  container-type: size;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rolagem:focus {
+  outline: none;
+}
+
+.rolagem:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: -3px;
+}
+
+.tela {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px max(22px, env(safe-area-inset-right)) 28px max(22px, env(safe-area-inset-left));
+  animation: entraTela 320ms ease both;
+}
+
+@keyframes entraTela {
+  from {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------- Controles */
+
+.controles {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+.botaoNav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in oklab, var(--fg) 40%, transparent);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.botaoNav span[aria-hidden] {
+  font-size: 1.15em;
+}
+
+@media (hover: hover) {
+  .botaoNav:not([data-inativo]):hover {
+    background: color-mix(in oklab, var(--fg) 12%, transparent);
+    border-color: var(--fg);
+  }
+}
+
+.botaoNav[data-inativo] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.contador {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+/* --------------------------------------------------------------- Botões de ação */
+
+.botaoPrimario,
+.botaoSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font: inherit;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.botaoPrimario {
+  border: 0;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.botaoSecundario {
+  border: 2px solid currentColor;
+  background: transparent;
+  color: var(--fg);
+}
+
+@media (hover: hover) {
+  .botaoPrimario:hover {
+    filter: brightness(1.08);
+  }
+  .botaoSecundario:hover {
+    background: color-mix(in oklab, var(--fg) 10%, transparent);
+  }
+}
+
+.botaoPrimario:active,
+.botaoSecundario:active {
+  transform: scale(0.97);
+}
+
+/* --------------------------------------------------------------- Revelações */
+
+.revela {
+  animation: sobe 650ms var(--entrada) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.revelaFoto {
+  animation: fotoEntra 750ms var(--entrada) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+@keyframes fotoEntra {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92) rotate(var(--rot, 0deg));
+  }
+}
+
+.revelaDestaque {
+  animation: destaque 900ms var(--entrada) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+@keyframes destaque {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* --------------------------------------------------------------- Elementos comuns */
+
+.sobretitulo {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tituloCapitulo {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, min(11cqi, 6.5cqh), 3.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.destaque {
+  color: var(--accent);
+}
+
+.nota {
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0.85;
+  max-width: 28ch;
+}
+
+.foto {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--fg) 12%, transparent);
+}
+
+/* Foto ou vídeo clicável (abre em tela cheia). */
+.midiaBotao {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--fg) 12%, transparent);
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+  touch-action: manipulation;
+}
+
+.midiaBotao > .foto {
+  position: absolute;
+  inset: 0;
+}
+
+.midiaBotao[data-tipo="video"] {
+  cursor: pointer;
+}
+
+.videoMiniatura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seloPlay {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 10px;
+  padding-left: 2px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.visualizador {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(10 8 22 / 0.96);
+  color: #fff6e9;
+}
+
+.visualizador[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.visualizador::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.visualizadorMidia {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: calc(max(12px, env(safe-area-inset-top)) + 56px) max(12px, env(safe-area-inset-right)) 8px
+    max(12px, env(safe-area-inset-left));
+}
+
+.visualizadorMidia video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.visualizadorLegenda {
+  margin: 0;
+  padding: 4px 20px max(16px, env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.visualizadorFechar {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff6e9;
+  color: #14102b;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.visualizadorFechar:focus-visible {
+  outline: 3px solid #d7ff3a;
+  outline-offset: 3px;
+}
+
+.conexao {
+  display: block;
+  width: min(240px, 70%);
+  height: auto;
+  overflow: visible;
+}
+
+.conexaoLinha {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: desenha 1200ms var(--entrada) 200ms forwards;
+}
+
+.conexaoPonto {
+  fill: var(--fg);
+  stroke: var(--accent);
+  stroke-width: 4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pontoSurge 500ms var(--entrada) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+@keyframes desenha {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pontoSurge {
+  from {
+    transform: scale(0);
+  }
+}
+
+.equalizador {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 64px;
+}
+
+.equalizador span {
+  flex: 1;
+  height: var(--h);
+  border-radius: 3px;
+  background: var(--grafico);
+  transform-origin: bottom;
+  animation: eq 1100ms ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -137ms);
+}
+
+@keyframes eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* --------------------------------------------------------------- 1. Abertura */
+
+.telaAbertura {
+  justify-content: flex-end;
+  gap: 28px;
+}
+
+.montagem {
+  position: relative;
+  flex: none;
+  height: clamp(150px, min(62cqi, 36cqh), 300px);
+  margin-bottom: auto;
+}
+
+.montagemFoto {
+  position: absolute;
+  top: 0;
+  height: 86%;
+  width: auto;
+  max-width: 46%;
+  aspect-ratio: 3 / 4;
+  border: 6px solid var(--cream);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+}
+
+.montagemFoto:nth-child(1) {
+  --rot: -8deg;
+  left: 2%;
+  top: 8%;
+  transform: rotate(-8deg);
+}
+.montagemFoto:nth-child(2) {
+  --rot: 5deg;
+  left: 27%;
+  top: 0;
+  transform: rotate(5deg);
+  z-index: 2;
+}
+.montagemFoto:nth-child(3) {
+  --rot: -3deg;
+  left: 52%;
+  top: 10%;
+  transform: rotate(-3deg);
+  z-index: 1;
+}
+.montagemFoto:nth-child(4) {
+  --rot: 9deg;
+  left: 38%;
+  top: 14%;
+  transform: rotate(9deg);
+  z-index: 3;
+}
+
+/* fotoEntra termina na rotação de cada foto */
+.montagem .revelaFoto {
+  animation-name: fotoMontagem;
+}
+
+@keyframes fotoMontagem {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.85) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--rot));
+  }
+}
+
+.aberturaConexao {
+  margin-bottom: auto;
+  margin-top: 12%;
+  width: min(280px, 80%);
+}
+
+.aberturaTexto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.aberturaFrase {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, min(8.5cqi, 5cqh), 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.ano {
+  margin: -6px 0 6px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(4.5rem, min(36cqi, 20cqh), 12rem);
+  line-height: 0.8;
+  letter-spacing: -0.065em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------- 2. Encontros */
+
+.telaEncontros::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -30cqi;
+  top: -10cqi;
+  width: 90cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--sun) 55%, transparent);
+  filter: blur(2px);
+}
+
+.listaNumeros {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2.6cqh, 18px);
+}
+
+.itemNumero {
+  --midia: clamp(70px, min(30cqi, 15cqh), 130px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* Quatro números na mesma tela: um pouco menores para caberem juntos. */
+.listaNumeros[data-qtd="4"] {
+  gap: clamp(8px, 1.8cqh, 14px);
+}
+.listaNumeros[data-qtd="4"] .itemNumero {
+  --midia: clamp(60px, min(26cqi, 11.5cqh), 112px);
+}
+.listaNumeros[data-qtd="4"] .numeroGrande {
+  font-size: clamp(2.4rem, min(20cqi, 8.4cqh), 5.5rem);
+}
+
+/* Fotos e vídeos ao lado do número, como fotos impressas empilhadas. */
+.itemMidias {
+  position: relative;
+  flex: none;
+  width: var(--midia);
+  aspect-ratio: 4 / 5;
+}
+
+.itemMidias[data-qtd="2"] {
+  width: calc(var(--midia) * 1.35);
+}
+
+.itemMidia {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: var(--midia);
+  aspect-ratio: 4 / 5;
+  border: 4px solid var(--ink);
+  border-radius: 12px;
+  transform: rotate(4deg);
+  box-shadow: 0 10px 24px rgb(20 16 43 / 0.3);
+}
+
+.itemMidia:nth-child(2) {
+  right: auto;
+  left: 0;
+  top: 8%;
+  z-index: 1;
+  transform: rotate(-7deg);
+}
+
+.itemNumero:nth-child(even) .itemMidia:first-child {
+  transform: rotate(-3deg);
+}
+
+.itemNumeroTexto {
+  flex: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.numeroGrande {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.75rem, min(22cqi, 10.5cqh), 6.25rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Valor em texto ("Muitos"): menor que um número para caber na linha. */
+.numeroPalavra {
+  font-size: clamp(2.25rem, min(15cqi, 7.5cqh), 4.25rem);
+  letter-spacing: -0.04em;
+}
+
+.numeroDetalhe {
+  margin-top: 4px;
+  font-size: clamp(0.875rem, min(4cqi, 2.2cqh), 1rem);
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0.85;
+  text-wrap: balance;
+}
+
+.numeroRotulo {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, min(6.5cqi, 3.4cqh), 1.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------- 3. Viagens */
+
+.kmFrase {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--display);
+  letter-spacing: -0.035em;
+}
+
+.kmAntes {
+  font-weight: 700;
+  font-size: clamp(1.75rem, 10cqi, 2.75rem);
+}
+
+.kmNumero {
+  font-weight: 800;
+  font-size: clamp(4rem, min(32cqi, 20cqh), 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.kmUnidade {
+  margin-left: 0.12em;
+  font-size: 0.38em;
+  letter-spacing: -0.02em;
+}
+
+.estrada {
+  width: calc(100% + 44px);
+  margin: 12px -22px 0;
+  height: clamp(110px, 38cqi, 170px);
+  overflow: visible;
+}
+
+.estradaBase {
+  fill: none;
+  stroke: color-mix(in oklab, var(--fg) 14%, transparent);
+  stroke-width: 18;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.estradaLinha {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  animation: desenha 1800ms var(--entrada) 700ms forwards;
+}
+
+.cidadesFrase {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2rem, 11cqi, 3rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.cidadesFrase .destaque {
+  display: block;
+  font-weight: 800;
+  font-size: 1.55em;
+  letter-spacing: -0.05em;
+}
+
+.percurso {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.parada {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 14px;
+  padding-bottom: 30px;
+}
+
+.parada:last-child {
+  padding-bottom: 0;
+}
+
+.paradaPonto {
+  width: 26px;
+  height: 26px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+.paradaLinha {
+  position: absolute;
+  left: 11px;
+  top: 40px;
+  bottom: -4px;
+  width: 4px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(to bottom, var(--accent) 0 10px, transparent 10px 18px);
+  transform-origin: top;
+  animation: cresce 900ms var(--entrada) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+@keyframes cresce {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.paradaConteudo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.paradaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.paradaVisitas {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.paradaNome {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 10cqi, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.paradaFoto {
+  flex: none;
+  width: clamp(80px, min(32cqi, 19cqh), 150px);
+  aspect-ratio: 4 / 5;
+  border: 5px solid var(--cream);
+  border-radius: 8px;
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.35);
+}
+
+.inclinaEsquerda {
+  transform: rotate(-4deg);
+}
+
+.inclinaDireita {
+  transform: rotate(4deg);
+}
+
+/* --------------------------------------------------------------- 4. Louvor */
+
+.telaMusicas {
+  overflow: hidden;
+}
+
+/* Ondas de som: ao fundo da tela, ou em volta do disco com a foto. */
+.ondas {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ondasFundo {
+  z-index: -1;
+  right: -25cqi;
+  top: 12%;
+  width: 90cqi;
+  aspect-ratio: 1;
+}
+
+.musicasTopo {
+  position: relative;
+}
+
+/* Com o disco ao lado, o número diminui um pouco para os dois caberem na linha. */
+.comDisco .musicasNumero {
+  font-size: clamp(3.5rem, min(30cqi, 18cqh), 8rem);
+}
+
+.disco {
+  position: absolute;
+  top: 16%;
+  right: 0;
+  width: clamp(88px, min(34cqi, 17cqh), 170px);
+  aspect-ratio: 1;
+}
+
+.disco .ondas {
+  inset: -55%;
+}
+
+.discoFoto {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  box-shadow: 0 0 0 8px color-mix(in oklab, var(--accent) 22%, transparent);
+}
+
+.ondas span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid color-mix(in oklab, var(--pink) 70%, transparent);
+  animation: onda 3600ms ease-out infinite;
+}
+
+.ondas span:nth-child(2) {
+  animation-delay: -1200ms;
+}
+.ondas span:nth-child(3) {
+  animation-delay: -2400ms;
+}
+
+@keyframes onda {
+  from {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+.musicasFrase {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--display);
+  letter-spacing: -0.035em;
+}
+
+.musicasAntes {
+  font-weight: 700;
+  font-size: clamp(1.75rem, 10cqi, 2.75rem);
+}
+
+.musicasNumero {
+  font-weight: 800;
+  font-size: clamp(4rem, min(38cqi, 22cqh), 10rem);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.musicasDepois {
+  font-weight: 700;
+  font-size: clamp(1.4rem, 8cqi, 2.2rem);
+  line-height: 1.05;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+
+.tituloRanking {
+  font-size: clamp(1.5rem, min(9.5cqi, 5.2cqh), 2.6rem);
+}
+
+.telaRanking {
+  gap: clamp(12px, 2.4cqh, 20px);
+}
+
+.ranking {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faixa {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(7px, 1.3cqh, 10px) 14px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--fg) 11%, transparent);
+}
+
+.faixaPosicao {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.faixaInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.faixaTitulo {
+  font-weight: 700;
+  font-size: clamp(0.9375rem, 2.4cqh, 1.0625rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.faixaCredito {
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+.faixaExecucoes {
+  font-weight: 700;
+}
+
+.faixaPrimeira {
+  grid-template-columns: 3rem 1fr auto;
+  padding: clamp(10px, 2.2cqh, 16px) 16px clamp(10px, 2.2cqh, 16px) 12px;
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 30%, transparent),
+    0 18px 50px color-mix(in oklab, var(--pink) 45%, transparent);
+}
+
+.faixaPrimeira .faixaPosicao {
+  font-size: 3rem;
+  letter-spacing: -0.05em;
+}
+
+.faixaPrimeira .faixaTitulo {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.15rem, min(6.5cqi, 3.6cqh), 1.6rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.faixaEq {
+  width: 34px;
+  height: 34px;
+  gap: 3px;
+  --grafico: var(--violet);
+}
+
+/* --------------------------------------------------------------- 5. Encerramento */
+
+.telaObrigado {
+  justify-content: center;
+}
+
+/* Com foto, o texto vai para o alto (em fotos de grupo, as pessoas costumam ficar no meio para baixo). */
+.telaObrigado.comFoto {
+  justify-content: flex-start;
+  padding-top: clamp(20px, 5cqh, 40px);
+  color: var(--cream);
+  --accent: var(--lime);
+  --fg: var(--cream);
+}
+
+.obrigadoFoto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.obrigadoFoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(20 16 43 / 0.9) 0%, rgb(20 16 43 / 0.7) 32%, rgb(20 16 43 / 0) 58%);
+}
+
+.obrigadoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.obrigadoConexao {
+  width: min(180px, 50%);
+}
+
+.obrigadoFrase {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, min(13.5cqi, 8cqh), 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.obrigadoAssinatura {
+  margin: 0;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.telaResumo {
+  justify-content: flex-start;
+  padding-top: 8px;
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 20px 50px rgb(20 16 43 / 0.25);
+}
+
+.cardFoto {
+  margin: -18px -18px 0;
+  aspect-ratio: 16 / 7;
+  max-height: 22cqh;
+}
+
+.cardTopo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardMarca {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.cardAno {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 13cqi, 3rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--lime);
+}
+
+.cardMetricas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 10px;
+}
+
+.cardMetricas li,
+.cardViagem p,
+.cardMusica p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  min-width: 0;
+}
+
+.cardMetricas strong {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 8.5cqi, 2.1rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Texto no lugar do número ("Muitos"): menor, na mesma linha de base dos números. */
+.cardMetricas .cardPalavra {
+  font-size: 0.62em;
+  letter-spacing: -0.02em;
+  opacity: 1;
+  overflow-wrap: anywhere;
+}
+
+.cardMetricas span,
+.cardViagem span,
+.cardMusica span {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  opacity: 0.85;
+}
+
+.cardViagem {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 246 233 / 0.18);
+}
+
+.cardViagem strong,
+.cardMusica strong {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.cardMusica {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgb(255 246 233 / 0.08);
+}
+
+.cardMusica strong {
+  overflow-wrap: anywhere;
+}
+
+.cardEq {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  gap: 3px;
+  --grafico: var(--lime);
+}
+
+.cardRotulo {
+  font-size: 0.6875rem !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lime);
+  opacity: 1 !important;
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compartilhar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.painelLink {
+  padding: 12px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--fg) 7%, transparent);
+}
+
+.painelLink[hidden] {
+  display: none;
+}
+
+.painelRotulo {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.painelLinha {
+  display: flex;
+  gap: 8px;
+}
+
+.painelCampo {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 2px solid color-mix(in oklab, var(--fg) 30%, transparent);
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.botaoCopiar {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.painelStatus {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+}
+
+.painelStatus:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------------- Aviso de desenvolvimento */
+
+.avisoDev {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .avisoDev {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #111;
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+  }
+}
+
+/* --------------------------------------------------------------- Acessibilidade */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palco,
+  .moldura {
+    transition: none;
+  }
+  .tela,
+  .revela,
+  .revelaFoto,
+  .revelaDestaque,
+  .montagem .revelaFoto,
+  .paradaLinha,
+  .conexaoPonto,
+  .segmento[data-estado="atual"]::after {
+    animation: none;
+  }
+  .montagemFoto:nth-child(n) {
+    transform: rotate(var(--rot));
+  }
+  .conexaoLinha,
+  .estradaLinha {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .equalizador span,
+  .ondas span {
+    animation: none;
+  }
+  .ondas span:nth-child(2) {
+    transform: scale(0.65);
+    opacity: 0.5;
+  }
+  .ondas span:nth-child(3) {
+    transform: scale(0.3);
+    opacity: 0.3;
+  }
+  .botaoPrimario,
+  .botaoSecundario {
+    transition: none;
+  }
+}
